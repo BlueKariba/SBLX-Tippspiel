@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply min-h-screen text-steel-300;
+  background-color: #06130d;
+  background-image:
+    radial-gradient(circle at top, rgba(37, 92, 67, 0.55), transparent 55%),
+    radial-gradient(circle at 20% 0%, rgba(246, 209, 97, 0.12), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 70px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px);
+}
+
+::selection {
+  background: #f6d161;
+  color: #0b1f17;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-turf-900/70 px-4 py-3 text-sm text-white outline-none transition focus:border-gold-500 focus:ring-2 focus:ring-gold-500/30;
+  }
+
+  .card {
+    @apply rounded-3xl border border-white/10 bg-turf-900/70 p-6 shadow-card backdrop-blur-sm;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-turf-900/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-gold-300;
+  }
+
+  .tab {
+    @apply rounded-full border border-white/10 px-5 py-2 text-xs font-semibold uppercase tracking-[0.25em] text-steel-300 transition;
+  }
+
+  .tab-active {
+    @apply border-gold-400 bg-gold-500/15 text-gold-300 shadow-glow;
+  }
+
+  .btn-primary {
+    @apply rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-turf-900 shadow-glow transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-steel-300 transition hover:border-gold-400 hover:text-white;
+  }
+}
